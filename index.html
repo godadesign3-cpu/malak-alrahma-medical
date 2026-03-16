@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجمع ملاك الرحمه الطبي</title>
+  <style>
+    :root{
+      --bg:#f4f8fb;
+      --card:#ffffffcc;
+      --text:#102033;
+      --muted:#5f7086;
+      --primary:#0f766e;
+      --primary-2:#06b6d4;
+      --dark:#0f172a;
+      --line:#dbe6ef;
+      --success:#16a34a;
+      --warn:#f59e0b;
+      --done:#2563eb;
+      --shadow:0 20px 60px rgba(15,23,42,.10);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(16,185,129,.12), transparent 20%),
+        radial-gradient(circle at 90% 15%, rgba(6,182,212,.12), transparent 22%),
+        linear-gradient(180deg,#f8fbfd 0%, #f4f8fb 100%);
+      overflow-x:hidden;
+    }
+
+    .bg-orb{
+      position:fixed;
+      inset:auto;
+      width:340px;
+      height:340px;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:.35;
+      z-index:0;
+      pointer-events:none;
+      animation:float 10s ease-in-out infinite;
+    }
+    .orb-1{top:80px;right:-80px;background:#34d399}
+    .orb-2{bottom:40px;left:-80px;background:#67e8f9;animation-delay:-4s}
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-20px)}
+    }
+
+    .container{width:min(1200px, calc(100% - 32px));margin:auto;position:relative;z-index:1}
+
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(255,255,255,.72);
+      border-bottom:1px solid rgba(255,255,255,.6);
+    }
+    .nav-wrap{
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      cursor:pointer;
+    }
+    .brand-icon{
+      width:54px;height:54px;border-radius:18px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      display:grid;place-items:center;color:#fff;font-size:26px;font-weight:700;
+      box-shadow:0 16px 35px rgba(15,118,110,.28);
+    }
+    .brand h1{margin:0;font-size:22px}
+    .brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .nav-links{display:flex;gap:10px;flex-wrap:wrap}
+    .nav-links button,.btn{
+      border:none;cursor:pointer;
+      padding:12px 18px;border-radius:999px;
+      transition:.25s ease;
+      font-weight:700;
+      font-size:14px;
+    }
+    .nav-links button{background:#fff;color:var(--dark);box-shadow:0 6px 16px rgba(15,23,42,.05)}
+    .nav-links button.active,.nav-links button:hover{background:var(--dark);color:#fff;transform:translateY(-2px)}
+
+    .nav-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-primary{background:var(--dark);color:#fff;box-shadow:0 14px 30px rgba(15,23,42,.18)}
+    .btn-primary:hover{transform:translateY(-2px);background:#111f38}
+    .btn-outline{background:#fff;color:var(--dark);border:1px solid var(--line)}
+    .btn-outline:hover{transform:translateY(-2px);background:#f8fafc}
+    .btn-soft{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
+
+    section{padding:48px 0}
+    .page{display:none;animation:fade .35s ease}
+    .page.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding-top:24px}
+    .hero-badge,.mini-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 14px;border-radius:999px;
+      background:#dcfce7;color:#047857;font-weight:700;font-size:13px
+    }
+    .hero-title{font-size:60px;line-height:1.05;margin:16px 0 18px;font-weight:900}
+    .grad{background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-text{font-size:18px;line-height:1.9;color:var(--muted);max-width:720px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+    .glass-card,.card{
+      background:var(--card);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.65);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .card{background:#fff}
+    .p-24{padding:24px}
+    .p-28{padding:28px}
+    .p-32{padding:32px}
+
+    .hero-panel{overflow:hidden}
+    .hero-panel-top{
+      background:linear-gradient(135deg,#08101f,#102842,#0f766e);
+      color:#fff;padding:28px;
+    }
+    .window-dots{display:flex;gap:8px}
+    .window-dots span{width:12px;height:12px;border-radius:50%}
+    .window-dots span:nth-child(1){background:#f87171}
+    .window-dots span:nth-child(2){background:#fbbf24}
+    .window-dots span:nth-child(3){background:#4ade80}
+    .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+    .panel-stat{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.08);
+      border-radius:20px;padding:18px;
+      transition:.25s ease;
+    }
+    .panel-stat:hover{transform:translateY(-4px)}
+    .panel-stat p{margin:0;color:#cbd5e1;font-size:13px}
+    .panel-stat h4{margin:12px 0 6px;font-size:28px}
+    .panel-stat small{color:#bbf7d0}
+    .hero-panel-bottom{padding:22px;background:#f8fbfd}
+    .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .mini-stat{background:#fff;border-radius:20px;padding:16px;border:1px solid #edf2f7}
+    .mini-stat b{display:block;font-size:28px;margin-top:8px}
+
+    .stats-grid,.cards-grid,.doctors-grid,.testimonials-grid,.faq-grid,.departments-grid{display:grid;gap:18px}
+    .stats-grid{grid-template-columns:repeat(4,1fr)}
+    .cards-grid{grid-template-columns:repeat(4,1fr)}
+    .departments-grid{grid-template-columns:repeat(3,1fr)}
+    .doctors-grid{grid-template-columns:repeat(3,1fr)}
+    .testimonials-grid{grid-template-columns:repeat(3,1fr)}
+
+    .stat-box,.feature-card,.dept-card,.doctor-card,.testimonial,.faq-item,.contact-box,.dash-box{transition:.25s ease}
+    .stat-box:hover,.feature-card:hover,.dept-card:hover,.doctor-card:hover,.testimonial:hover,.contact-box:hover,.dash-box:hover{transform:translateY(-8px)}
+
+    .stat-box{padding:22px;text-align:center}
+    .stat-icon,.feature-icon,.small-icon{
+      width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin:auto;background:#f1f5f9;font-size:24px
+    }
+    .stat-box h3{font-size:32px;margin:12px 0 6px}
+    .stat-box p{margin:0;color:var(--muted)}
+
+    .section-head{text-align:center;max-width:760px;margin:0 auto 28px}
+    .section-head h2{font-size:44px;margin:14px 0 12px}
+    .section-head p{color:var(--muted);line-height:1.9;font-size:17px}
+
+    .feature-card,.dept-card,.doctor-card,.testimonial,.contact-box,.dash-box{padding:24px}
+    .feature-icon{background:linear-gradient(135deg,var(--dark),var(--primary));color:#fff;margin:0 0 18px}
+    .feature-card h3,.dept-card h3,.doctor-card h3,.testimonial h3{margin:0 0 10px;font-size:24px}
+    .feature-card p,.dept-card p,.doctor-card p,.testimonial p{margin:0;color:var(--muted);line-height:1.85}
+
+    .dept-card{position:relative;overflow:hidden}
+    .dept-glow{position:absolute;inset:0;opacity:.8;background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(6,182,212,.06));pointer-events:none}
+    .dept-actions,.doctor-actions,.contact-actions,.dash-actions,.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+    .doctor-banner{height:120px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--primary-2),#0f172a);margin-bottom:16px;position:relative;overflow:hidden}
+    .doctor-badge{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.16);color:#fff;padding:7px 12px;border-radius:999px;font-size:13px}
+    .doctor-avatar{width:90px;height:90px;border-radius:28px;background:#fff;display:grid;place-items:center;font-size:38px;margin:-46px auto 14px;box-shadow:0 10px 24px rgba(15,23,42,.12)}
+    .doctor-meta{text-align:center}
+    .doctor-meta .spec{display:inline-block;margin-top:8px;background:#f1f5f9;color:#334155;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+    .doctor-meta .sub{margin-top:8px;color:var(--muted);font-size:14px}
+
+    .split-grid{display:grid;grid-template-columns:1fr .92fr;gap:22px}
+    .form-box input,.form-box textarea,.login-box input,.dashboard-search input,.editor input,.editor textarea{
+      width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:16px;outline:none;font-size:15px;background:#fff
+    }
+    .form-box input:focus,.form-box textarea:focus,.login-box input:focus,.dashboard-search input:focus,.editor input:focus,.editor textarea:focus{border-color:#8dd3cf;box-shadow:0 0 0 4px rgba(13,148,136,.10)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-grid .full{grid-column:1/-1}
+
+    .dark-panel{
+      background:linear-gradient(135deg,#08101f,#102842 60%, #0f766e 100%);
+      color:#fff;position:relative;overflow:hidden
+    }
+    .dark-panel p{color:#d6e1eb}
+    .dark-list{display:grid;gap:12px;margin-top:14px}
+    .dark-item{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10)}
+
+    .testimonial .rate{display:inline-flex;gap:6px;align-items:center;color:#f59e0b;font-weight:700}
+    .faq-item button{
+      width:100%;background:none;border:none;text-align:right;cursor:pointer;
+      font-size:22px;font-weight:800;color:var(--text);padding:0;display:flex;justify-content:space-between;gap:16px;align-items:center
+    }
+    .faq-answer{display:none;margin-top:16px;color:var(--muted);line-height:1.9}
+    .faq-item.open .faq-answer{display:block}
+
+    .contact-hero{
+      background:linear-gradient(135deg,#08101f,#0f766e,#06b6d4);
+      color:#fff;overflow:hidden;position:relative
+    }
+    .contact-hero p{color:#e2e8f0}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+
+    .dashboard-layout{display:grid;grid-template-columns:290px 1fr;gap:20px}
+    .sidebar{background:#0b1322;color:#fff;padding:20px;border-radius:28px;box-shadow:var(--shadow);position:sticky;top:96px;height:fit-content}
+    .sidebar-head{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+    .sidebar-head .small-icon{margin:0;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
+    .sidebar-links{display:grid;gap:8px;margin-top:16px}
+    .sidebar-links button{
+      border:none;background:transparent;color:#fff;text-align:right;padding:14px 16px;border-radius:18px;cursor:pointer;font-weight:700
+    }
+    .sidebar-links button.active,.sidebar-links button:hover{background:#fff;color:#0f172a}
+
+    .topbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+    .dashboard-search{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .dashboard-search input{width:260px}
+
+    .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .dash-box h4{margin:0;color:var(--muted);font-size:14px}
+    .dash-box b{display:block;font-size:34px;margin:12px 0 8px}
+    .dash-box span{color:#059669;font-size:14px}
+
+    .overview-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:18px}
+    .progress-list{display:grid;gap:16px}
+    .progress-row .head{display:flex;justify-content:space-between;margin-bottom:8px;color:#334155;font-size:14px}
+    .progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+    .progress > div{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-2));border-radius:999px}
+    .summary-list{display:grid;gap:12px}
+    .summary-item{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:14px;text-align:right;border-bottom:1px solid #edf2f7;vertical-align:top}
+    th{font-size:14px;color:var(--muted)}
+    .status{display:inline-flex;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+    .status.pending{background:#fef3c7;color:#92400e}
+    .status.confirmed{background:#dcfce7;color:#166534}
+    .status.done{background:#dbeafe;color:#1d4ed8}
+
+    .action-row{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-sm{padding:9px 12px;border-radius:999px;font-size:13px}
+
+    .manage-grid{display:grid;grid-template-columns:370px 1fr;gap:18px}
+    .editor{padding:24px}
+    .editor h3,.list-box h3{margin-top:0;font-size:28px}
+    .editor-grid{display:grid;gap:12px}
+    .list-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .list-item{padding:18px;border-radius:20px;border:1px solid #e7eef5;background:#fff}
+    .list-item p{margin:6px 0 0;color:var(--muted);line-height:1.8}
+
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+      background:rgba(2,6,23,.55);backdrop-filter:blur(8px);z-index:100;padding:20px
+    }
+    .modal.show{display:flex}
+    .modal-card{width:min(460px,100%);overflow:hidden}
+    .modal-top{height:92px;background:linear-gradient(135deg,#08101f,#0f766e,#06b6d4)}
+    .login-box{padding:24px;background:#fff;margin-top:-26px;border-radius:26px 26px 24px 24px;position:relative}
+    .login-icon{width:66px;height:66px;border-radius:24px;background:#fff;display:grid;place-items:center;margin:-54px auto 12px;box-shadow:0 12px 25px rgba(15,23,42,.15);font-size:30px}
+    .login-box h3{text-align:center;margin:10px 0 8px;font-size:30px}
+    .login-box p{text-align:center;margin:0 0 18px;color:var(--muted)}
+    .login-grid{display:grid;gap:12px}
+
+    .toast{
+      position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
+      background:#0f172a;color:#fff;padding:14px 18px;border-radius:999px;
+      box-shadow:0 18px 40px rgba(15,23,42,.25);opacity:0;pointer-events:none;transition:.28s ease;z-index:120
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    .footer{padding:0 0 26px}
+    .footer-box{background:#08101f;color:#fff;padding:30px;border-radius:28px;display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:18px}
+    .footer-box p,.footer-box button{color:#dbe4ee}
+    .footer-links{display:grid;gap:10px}
+    .footer-links button{background:none;border:none;text-align:right;cursor:pointer;padding:0;font-size:15px}
+
+    @media (max-width: 1024px){
+      .hero-grid,.split-grid,.contact-grid,.dashboard-layout,.overview-grid,.manage-grid{grid-template-columns:1fr}
+      .stats-grid,.cards-grid,.departments-grid,.doctors-grid,.testimonials-grid,.dash-stats{grid-template-columns:repeat(2,1fr)}
+      .footer-box{grid-template-columns:1fr}
+      .dashboard-search input{width:100%}
+      .sidebar{position:static}
+    }
+
+    @media (max-width: 640px){
+      .nav-wrap{justify-content:center}
+      .hero-title{font-size:40px}
+      .stats-grid,.cards-grid,.departments-grid,.doctors-grid,.testimonials-grid,.dash-stats,.list-grid,.mini-stats,.form-grid{grid-template-columns:1fr}
+      .panel-grid{grid-template-columns:1fr}
+      .section-head h2{font-size:32px}
+      .brand h1{font-size:18px}
+      .contact-grid,.footer-box{gap:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-top"></div>
+      <div class="login-box">
+        <div class="login-icon">⚙️</div>
+        <h3>دخول الإدارة</h3>
+        <p>واجهة دخول أنيقة للداش بورد والإدارة</p>
+        <div class="login-grid">
+          <input type="text" placeholder="اسم المستخدم" id="loginUser" />
+          <input type="password" placeholder="كلمة المرور" id="loginPass" />
+          <button class="btn btn-primary" onclick="loginAdmin()">تسجيل الدخول</button>
+          <button class="btn btn-outline" onclick="closeLogin()">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم التنفيذ</div>
+
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <div class="brand" onclick="showPage('home')">
+        <div class="brand-icon">✚</div>
+        <div>
+          <h1>مجمع ملاك الرحمه الطبي</h1>
+          <p>رعاية طبية بثقة وتنظيم على أعلى مستوى</p>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <button class="active" data-page="home" onclick="showPage('home')">الرئيسية</button>
+        <button data-page="departments" onclick="showPage('departments')">الأقسام</button>
+        <button data-page="doctors" onclick="showPage('doctors')">الأطباء</button>
+        <button data-page="appointments" onclick="showPage('appointments')">الحجز</button>
+        <button data-page="testimonials" onclick="showPage('testimonials')">الآراء</button>
+        <button data-page="faq" onclick="showPage('faq')">الأسئلة</button>
+        <button data-page="contact" onclick="showPage('contact')">تواصل معنا</button>
+        <button data-page="dashboard" onclick="showPage('dashboard')">لوحة التحكم</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="showPage('appointments')">احجز الآن</button>
+        <button class="btn btn-outline" onclick="openLogin()">دخول الإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="page active">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">منصة طبية احترافية متكاملة</div>
+          <div class="hero-title">موقع يليق باسم <span class="grad">ملاك الرحمه</span></div>
+          <div class="hero-text">
+            تصميم فاخر ومنظم لمجمع طبي حديث، يجمع بين الثقة والراحة وسهولة الإدارة. النسخة دي فيها صفحات كتير، مؤثرات حركة، حجز شغال، ولوحة تحكم فعليًا تقدر تضيف وتحذف وتعدل منها.
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showPage('departments')">استعراض الأقسام</button>
+            <button class="btn btn-outline" onclick="showPage('dashboard')">مشاهدة لوحة التحكم</button>
+          </div>
+        </div>
+
+        <div class="glass-card hero-panel">
+          <div class="hero-panel-top">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:14px">
+              <div>
+                <div style="color:#cbd5e1;font-size:13px">لوحة المتابعة السريعة</div>
+                <div style="font-size:30px;font-weight:900;margin-top:6px">إدارة المجمع في لحظة</div>
+              </div>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="panel-grid" id="heroPanelStats"></div>
+          </div>
+          <div class="hero-panel-bottom">
+            <div class="mini-stats" id="miniStats"></div>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="stats-grid" id="statsGrid"></div>
+      </section>
+
+      <section>
+        <div class="cards-grid" id="featuresGrid"></div>
+      </section>
+    </section>
+
+    <section id="departments" class="page">
+      <div class="section-head">
+        <div class="mini-badge">الأقسام الطبية</div>
+        <h2>كل قسم في صفحة واضحة ومفيدة</h2>
+        <p>اضغط على أي قسم لمشاهدة تفاصيله أو ابدأ الحجز مباشرة من نفس القسم.</p>
+      </div>
+      <div id="departmentDetails"></div>
+      <div class="departments-grid" id="departmentsGrid"></div>
+    </section>
+
+    <section id="doctors" class="page">
+      <div class="section-head">
+        <div class="mini-badge">الأطباء</div>
+        <h2>عرض فاخر لكل طبيب</h2>
+        <p>ابحث عن الطبيب المناسب، شاهد ملفه، ثم انتقل للحجز أو إدارة البيانات من الداش بورد.</p>
+      </div>
+      <div class="glass-card p-24" style="margin-bottom:18px">
+        <input id="doctorSearch" type="text" placeholder="ابحث عن طبيب أو تخصص..." oninput="renderDoctors()" />
+      </div>
+      <div id="doctorDetails"></div>
+      <div class="doctors-grid" id="doctorsGrid"></div>
+    </section>
+
+    <section id="appointments" class="page">
+      <div class="split-grid">
+        <div>
+          <div class="section-head" style="text-align:right;max-width:none;margin:0 0 18px">
+            <div class="mini-badge">الحجوزات</div>
+            <h2>نموذج حجز شغال فعليًا</h2>
+            <p>املأ البيانات، وسيتم إضافة الحجز مباشرة داخل الداش بورد في قسم الحجوزات.</p>
+          </div>
+          <div class="card form-box p-28">
+            <div class="form-grid">
+              <input id="patientName" type="text" placeholder="اسم المريض" />
+              <input id="patientPhone" type="text" placeholder="رقم الجوال" />
+              <input id="patientDept" type="text" placeholder="القسم المطلوب" />
+              <input id="patientDoctor" type="text" placeholder="اسم الطبيب" />
+              <input id="patientTime" class="full" type="text" placeholder="الوقت - مثال: 6:00 م" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-soft" onclick="addAppointment()">تأكيد الحجز</button>
+              <button class="btn btn-outline" onclick="clearAppointmentForm()">مسح البيانات</button>
+            </div>
+          </div>
+        </div>
+        <div class="card dark-panel p-28">
+          <div class="mini-badge" style="background:rgba(255,255,255,.1);color:#fff">اختصارات مفيدة</div>
+          <h2 style="margin:16px 0 8px;font-size:38px">كل زرار هنا بيعمل حاجة</h2>
+          <p>افتح أجزاء الإدارة بسرعة بدون ما تلف داخل الموقع.</p>
+          <div class="dark-list">
+            <div class="dark-item"><span>فتح إدارة الحجوزات</span><button class="btn btn-outline btn-sm" onclick="openDashboardTab('appointments')">فتح</button></div>
+            <div class="dark-item"><span>فتح إدارة الأطباء</span><button class="btn btn-outline btn-sm" onclick="openDashboardTab('doctors')">فتح</button></div>
+            <div class="dark-item"><span>فتح إدارة الأقسام</span><button class="btn btn-outline btn-sm" onclick="openDashboardTab('departments')">فتح</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="page">
+      <div class="section-head">
+        <div class="mini-badge">آراء المراجعين</div>
+        <h2>قسم اجتماعي احترافي</h2>
+        <p>آراء منظمة بتدي ثقة وانطباع قوي قدام العميل.</p>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </section>
+
+    <section id="faq" class="page">
+      <div class="section-head">
+        <div class="mini-badge">الأسئلة الشائعة</div>
+        <h2>FAQ منظم ومفيد</h2>
+        <p>كل سؤال يفتح ويقفل فعليًا، وده يدي إحساس إن الموقع متكامل.</p>
+      </div>
+      <div class="faq-grid" id="faqGrid"></div>
+    </section>
+
+    <section id="contact" class="page">
+      <div class="glass-card p-32 contact-hero">
+        <div class="contact-grid">
+          <div>
+            <div class="mini-badge" style="background:rgba(255,255,255,.12);color:#fff">تواصل معنا</div>
+            <h2 style="font-size:52px;margin:18px 0 12px">واجهة أخيرة تبهر أي عميل</h2>
+            <p style="font-size:18px;line-height:1.9">تصميم مميز، ترتيب احترافي، ولوحة تحكم كاملة تخلي المشروع يبان قوي جدًا من أول نظرة.</p>
+            <div class="contact-actions">
+              <button class="btn btn-primary" style="background:#fff;color:#0f172a" onclick="showPage('appointments')">احجز الآن</button>
+              <button class="btn btn-outline" style="border-color:rgba(255,255,255,.25);color:#fff;background:transparent" onclick="showPage('dashboard')">لوحة التحكم</button>
+            </div>
+          </div>
+          <div style="display:grid;gap:14px">
+            <div class="contact-box" style="background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);padding:18px;border-radius:22px">📞 +966 5X XXX XXXX</div>
+            <div class="contact-box" style="background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);padding:18px;border-radius:22px">📍 القويعية - المملكة العربية السعودية</div>
+            <div class="contact-box" style="background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);padding:18px;border-radius:22px">🕘 نعمل يوميًا من 9 صباحًا حتى 11 مساءً</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="page">
+      <div class="section-head">
+        <div class="mini-badge">لوحة التحكم</div>
+        <h2>داش بورد شغالة فعلًا</h2>
+        <p>إضافة، تعديل، حذف، متابعة حالات الحجوزات، وإدارة الأطباء والأقسام من نفس الشاشة.</p>
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <div class="small-icon">⚙️</div>
+            <div>
+              <div style="font-size:20px;font-weight:800">لوحة الإدارة</div>
+              <div style="font-size:13px;color:#cbd5e1">ملاك الرحمه</div>
+            </div>
+          </div>
+          <div class="sidebar-links" id="dashboardSidebar"></div>
+        </aside>
+
+        <div style="display:grid;gap:18px">
+          <div class="glass-card p-24 topbar">
+            <div>
+              <div style="color:var(--muted);font-size:14px">مرحبًا بعودتك</div>
+              <div style="font-size:34px;font-weight:900;margin-top:6px">إدارة المجمع الطبي في شاشة واحدة</div>
+            </div>
+            <div class="dashboard-search">
+              <input type="text" id="dashboardSearch" placeholder="بحث سريع..." oninput="renderDashboard()" />
+              <button class="btn btn-outline" onclick="showToast('لا توجد إشعارات جديدة')">🔔</button>
+              <button class="btn btn-primary" onclick="openDashboardTab('patients')">إضافة مريض</button>
+            </div>
+          </div>
+
+          <div id="dashboardContent"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-box">
+      <div>
+        <div class="brand" style="cursor:default">
+          <div class="brand-icon">✚</div>
+          <div>
+            <h1 style="color:#fff">مجمع ملاك الرحمه الطبي</h1>
+            <p>واجهة حديثة وإدارة ذكية وتجربة مميزة للمريض</p>
+          </div>
+        </div>
+        <p style="line-height:1.9">مشروع متكامل لمجمع طبي بشكل فاخر ومنظم، مناسب للعرض على العملاء أو التطوير لموقع حقيقي جاهز للربط بقواعد البيانات لاحقًا.</p>
+      </div>
+      <div>
+        <h3>روابط سريعة</h3>
+        <div class="footer-links">
+          <button onclick="showPage('home')">الرئيسية</button>
+          <button onclick="showPage('departments')">الأقسام</button>
+          <button onclick="showPage('doctors')">الأطباء</button>
+          <button onclick="showPage('dashboard')">لوحة التحكم</button>
+        </div>
+      </div>
+      <div>
+        <h3>التواصل</h3>
+        <p>القويعية - السعودية</p>
+        <p>+966 5X XXX XXXX</p>
+        <p>info@malak-alrahma.com</p>
+        <p>9:00 ص - 11:00 م</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let isLoggedIn = false;
+    let currentPage = 'home';
+    let dashboardTab = 'overview';
+    let selectedDoctorId = null;
+    let selectedDepartmentId = null;
+
+    let departments = [
+      { id:1, title:'الباطنة', desc:'متابعة دقيقة وتشخيص شامل للحالات العامة والمزمنة مع ملفات منظمة للمراجعات.' },
+      { id:2, title:'الأطفال', desc:'رعاية متكاملة للأطفال وحديثي الولادة ببيئة مريحة وأولوية للحالات الطارئة.' },
+      { id:3, title:'النساء والتوليد', desc:'خدمات متقدمة للمرأة مع متابعة دورية وخصوصية كاملة وتجهيزات حديثة.' },
+      { id:4, title:'العظام', desc:'تشخيص وعلاج إصابات وآلام المفاصل والعمود الفقري وخطط علاج دقيقة.' },
+      { id:5, title:'الأعصاب', desc:'فحوصات ومتابعة دقيقة لأمراض الجهاز العصبي والصداع واضطرابات الحركة.' },
+      { id:6, title:'الصيدلية', desc:'صرف الأدوية ومراجعة الوصفات مع إرشادات واضحة وسرعة في الخدمة.' }
+    ];
+
+    let doctors = [
+      { id:1, name:'د. أحمد سامي', dept:'الباطنة', exp:'12 سنة خبرة', schedule:'9:00 ص - 3:00 م', rating:'4.9', bio:'متخصص في متابعة الأمراض المزمنة وتشخيص الحالات العامة ووضع خطط علاج دقيقة للمرضى.', tags:['سكر','ضغط','متابعة دورية'] },
+      { id:2, name:'د. منى خالد', dept:'الأطفال', exp:'9 سنوات خبرة', schedule:'10:00 ص - 4:00 م', rating:'4.8', bio:'خبرة مميزة في متابعة الأطفال وحديثي الولادة والتعامل مع الحالات الطارئة بسرعة وهدوء.', tags:['أطفال','تطعيمات','حديثي الولادة'] },
+      { id:3, name:'د. سارة عادل', dept:'النساء والتوليد', exp:'11 سنة خبرة', schedule:'1:00 م - 7:00 م', rating:'4.9', bio:'متابعة الحمل والفحوصات الدورية والاستشارات النسائية بخصوصية واهتمام كامل.', tags:['حمل','فحوصات','استشارات'] },
+      { id:4, name:'د. محمد فوزي', dept:'العظام', exp:'10 سنوات خبرة', schedule:'4:00 م - 10:00 م', rating:'4.7', bio:'خبرة في الإصابات وآلام المفاصل وتأهيل المرضى بعد العلاج والمتابعة المنتظمة.', tags:['عظام','مفاصل','تأهيل'] },
+      { id:5, name:'د. نادر حسن', dept:'الأعصاب', exp:'8 سنوات خبرة', schedule:'5:00 م - 11:00 م', rating:'4.8', bio:'متابعة أمراض الأعصاب والصداع واضطرابات الأعصاب الطرفية بخطة علاج واضحة.', tags:['أعصاب','صداع','تشخيص'] },
+      { id:6, name:'د. ريم شريف', dept:'الجلدية', exp:'7 سنوات خبرة', schedule:'11:00 ص - 5:00 م', rating:'4.7', bio:'فحوصات جلدية وعلاج الحالات العامة وخطط متابعة تجميلية وعلاجية.', tags:['جلدية','علاج','متابعة'] }
+    ];
+
+    let appointments = [
+      { id:1, patient:'عبدالرحمن أحمد', doctor:'د. أحمد سامي', dept:'الباطنة', time:'09:30 ص', status:'مؤكد', phone:'0500000001' },
+      { id:2, patient:'سارة محمد', doctor:'د. منى خالد', dept:'الأطفال', time:'10:15 ص', status:'قيد الانتظار', phone:'0500000002' },
+      { id:3, patient:'خالد علي', doctor:'د. سارة عادل', dept:'النساء والتوليد', time:'12:00 م', status:'مؤكد', phone:'0500000003' },
+      { id:4, patient:'منى سيد', doctor:'د. محمد فوزي', dept:'العظام', time:'02:30 م', status:'تم', phone:'0500000004' }
+    ];
+
+    const testimonials = [
+      { name:'أم محمد', role:'مراجعة بقسم الأطفال', text:'التنسيق ممتاز جدًا وسهولة الحجز خلت التجربة مريحة من أول دقيقة، والمكان منظم بشكل يطمن.', rate:'5.0' },
+      { name:'خالد العتيبي', role:'مراجع بقسم الباطنة', text:'الموقع واضح وسريع، وقدرت أوصل للدكتور المناسب بسهولة، والواجهة شكلها احترافي جدًا.', rate:'4.9' },
+      { name:'سارة علي', role:'مراجعة بقسم النساء', text:'من أجمل التصاميم اللي شفتها لمجمع طبي، مرتب ويعطي ثقة كبيرة جدًا في الخدمة.', rate:'5.0' }
+    ];
+
+    const faqs = [
+      { q:'هل يمكن حجز موعد أونلاين؟', a:'نعم، يمكن للمريض إدخال بياناته واختيار القسم والطبيب والوقت المناسب من نموذج الحجز مباشرة.' },
+      { q:'هل الداش بورد تسمح بإدارة الأطباء؟', a:'أيوه، فيها واجهات لإضافة وتعديل وحذف الأطباء، ومتابعة الجداول والتقارير والحجوزات.' },
+      { q:'هل التصميم مناسب للموبايل؟', a:'نعم، التصميم Responsive ومجهز للعمل على الجوال والتابلت والكمبيوتر بشكل منظم جدًا.' },
+      { q:'هل أقدر أضيف أقسام جديدة لاحقًا؟', a:'أكيد، الكود متقسم بشكل منظم وقابل للتطوير وإضافة أقسام وصفحات وخدمات جديدة بسهولة.' }
+    ];
+
+    const features = [
+      { icon:'🚑', title:'سرعة استقبال', text:'واجهة واضحة ومريحة تقلل وقت الوصول للخدمة.' },
+      { icon:'📋', title:'إدارة دقيقة', text:'تنظيم قوي للأطباء والحجوزات والتقارير والصلاحيات.' },
+      { icon:'🏥', title:'هوية فاخرة', text:'شكل احترافي يرفع قيمة المجمع قدام أي عميل أو زائر.' },
+      { icon:'✨', title:'تجربة حديثة', text:'مؤثرات وحركة ناعمة تخلي الموقع حي وراقي جدًا.' }
+    ];
+
+    const dashboardTabs = [
+      { key:'overview', label:'نظرة عامة' },
+      { key:'appointments', label:'الحجوزات' },
+      { key:'patients', label:'المرضى' },
+      { key:'reports', label:'التقارير' },
+      { key:'doctors', label:'الأطباء' },
+      { key:'departments', label:'الأقسام' },
+      { key:'settings', label:'الإعدادات' }
+    ];
+
+    function statsData(){
+      return [
+        { label:'الزيارات اليوم', value:(appointments.length * 20) + '+', icon:'👥' },
+        { label:'الأطباء', value:String(doctors.length), icon:'🩺' },
+        { label:'الحجوزات النشطة', value:String(appointments.length), icon:'📅' },
+        { label:'رضا المرضى', value:'98%', icon:'✅' }
+      ];
+    }
+
+    function dashboardCards(){
+      return [
+        { title:'إجمالي المرضى', value:String(3200 + appointments.length * 10), change:'+12% هذا الشهر' },
+        { title:'الحجوزات اليوم', value:String(appointments.length), change:'+8 حجوزات جديدة' },
+        { title:'إشغال العيادات', value:String(70 + Math.min(doctors.length, 20)) + '%', change:'أعلى من المتوسط' },
+        { title:'الإيراد المتوقع', value:(appointments.length * 380).toLocaleString() + ' ر.س', change:'+16% عن الأسبوع الماضي' }
+      ];
+    }
+
+    function showToast(message){
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
+    }
+
+    function showPage(page){
+      currentPage = page;
+      document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+      document.querySelectorAll('#navLinks button').forEach(btn=>btn.classList.remove('active'));
+      const activeBtn = document.querySelector(`#navLinks button[data-page="${page}"]`);
+      if(activeBtn) activeBtn.classList.add('active');
+      if(page === 'dashboard') renderDashboard();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function openLogin(){ document.getElementById('loginModal').classList.add('show'); }
+    function closeLogin(){ document.getElementById('loginModal').classList.remove('show'); }
+    function loginAdmin(){
+      isLoggedIn = true;
+      closeLogin();
+      showPage('dashboard');
+      showToast('تم تسجيل الدخول بنجاح');
+    }
+
+    function clearAppointmentForm(){
+      ['patientName','patientPhone','patientDept','patientDoctor','patientTime'].forEach(id=>document.getElementById(id).value='');
+      showToast('تم مسح النموذج');
+    }
+
+    function setAppointmentPrefill(dept, doctor=''){
+      document.getElementById('patientDept').value = dept || '';
+      document.getElementById('patientDoctor').value = doctor || '';
+      showPage('appointments');
+    }
+
+    function addAppointment(){
+      const patient = document.getElementById('patientName').value.trim();
+      const phone = document.getElementById('patientPhone').value.trim();
+      const dept = document.getElementById('patientDept').value.trim();
+      const doctor = document.getElementById('patientDoctor').value.trim();
+      const time = document.getElementById('patientTime').value.trim();
+      if(!patient || !phone || !dept || !doctor || !time){
+        showToast('اكمل بيانات الحجز كلها أولًا');
+        return;
+      }
+      appointments.unshift({ id:Date.now(), patient, phone, dept, doctor, time, status:'قيد الانتظار' });
+      clearAppointmentForm();
+      renderAll();
+      showPage('dashboard');
+      dashboardTab = 'appointments';
+      renderDashboard();
+      showToast('تم إضافة الحجز بنجاح');
+    }
+
+    function openDashboardTab(tab){
+      dashboardTab = tab;
+      showPage('dashboard');
+      renderDashboard();
+      showToast('تم فتح القسم المطلوب');
+    }
+
+    function getDoctorById(id){ return doctors.find(d=>d.id===id); }
+    function getDepartmentById(id){ return departments.find(d=>d.id===id); }
+
+    function renderHero(){
+      document.getElementById('heroPanelStats').innerHTML = dashboardCards().map(item => `
+        <div class="panel-stat">
+          <p>${item.title}</p>
+          <h4>${item.value}</h4>
+          <small>${item.change}</small>
+        </div>`).join('');
+
+      document.getElementById('miniStats').innerHTML = statsData().slice(0,3).map(item => `
+        <div class="mini-stat">
+          <div>${item.label}</div>
+          <b>${item.value}</b>
+        </div>`).join('');
+    }
+
+    function renderStats(){
+      document.getElementById('statsGrid').innerHTML = statsData().map(item => `
+        <div class="glass-card stat-box">
+          <div class="stat-icon">${item.icon}</div>
+          <h3>${item.value}</h3>
+          <p>${item.label}</p>
+        </div>`).join('');
+    }
+
+    function renderFeatures(){
+      document.getElementById('featuresGrid').innerHTML = features.map(item => `
+        <div class="glass-card feature-card">
+          <div class="feature-icon">${item.icon}</div>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        </div>`).join('');
+    }
+
+    function renderDepartments(){
+      document.getElementById('departmentsGrid').innerHTML = departments.map(item => `
+        <div class="glass-card dept-card">
+          <div class="dept-glow"></div>
+          <div class="feature-icon" style="background:rgba(255,255,255,.75);color:#0f766e">🏥</div>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="dept-actions">
+            <button class="btn btn-primary" onclick="selectDepartment(${item.id})">عرض التفاصيل</button>
+            <button class="btn btn-outline" onclick="setAppointmentPrefill('${item.title.replace(/'/g, "\\'")}')">احجز الآن</button>
+          </div>
+        </div>`).join('');
+      renderDepartmentDetails();
+    }
+
+    function selectDepartment(id){
+      selectedDepartmentId = id;
+      renderDepartmentDetails();
+      window.scrollTo({top:180,behavior:'smooth'});
+    }
+
+    function renderDepartmentDetails(){
+      const wrap = document.getElementById('departmentDetails');
+      const dept = getDepartmentById(selectedDepartmentId);
+      if(!dept){ wrap.innerHTML = ''; return; }
+      wrap.innerHTML = `
+        <div class="glass-card p-28" style="margin-bottom:18px">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center">
+            <div>
+              <div class="mini-badge">تفاصيل القسم</div>
+              <h2 style="font-size:38px;margin:14px 0 8px">${dept.title}</h2>
+              <p style="color:var(--muted);line-height:1.9">${dept.desc}</p>
+            </div>
+            <div class="dept-actions">
+              <button class="btn btn-primary" onclick="setAppointmentPrefill('${dept.title.replace(/'/g, "\\'")}')">احجز بالقسم</button>
+              <button class="btn btn-outline" onclick="clearDepartmentDetails()">إغلاق</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function clearDepartmentDetails(){ selectedDepartmentId = null; renderDepartmentDetails(); }
+
+    function renderDoctors(){
+      const query = (document.getElementById('doctorSearch')?.value || '').trim();
+      const filtered = doctors.filter(d => !query || d.name.includes(query) || d.dept.includes(query) || d.exp.includes(query));
+      document.getElementById('doctorsGrid').innerHTML = filtered.map(item => `
+        <div class="glass-card doctor-card">
+          <div class="doctor-banner"><div class="doctor-badge">⭐ ${item.rating}</div></div>
+          <div class="doctor-avatar">🩺</div>
+          <div class="doctor-meta">
+            <h3>${item.name}</h3>
+            <div class="spec">${item.dept}</div>
+            <div class="sub">${item.exp}</div>
+            <div class="sub">🕘 ${item.schedule}</div>
+          </div>
+          <div class="doctor-actions">
+            <button class="btn btn-primary" onclick="selectDoctor(${item.id})">عرض الملف</button>
+            <button class="btn btn-outline" onclick="setAppointmentPrefill('${item.dept.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')">حجز موعد</button>
+          </div>
+        </div>`).join('');
+      renderDoctorDetails();
+    }
+
+    function selectDoctor(id){ selectedDoctorId = id; renderDoctorDetails(); window.scrollTo({top:210,behavior:'smooth'}); }
+    function clearDoctorDetails(){ selectedDoctorId = null; renderDoctorDetails(); }
+
+    function renderDoctorDetails(){
+      const wrap = document.getElementById('doctorDetails');
+      const doctor = getDoctorById(selectedDoctorId);
+      if(!doctor){ wrap.innerHTML=''; return; }
+      wrap.innerHTML = `
+        <div class="glass-card p-28" style="margin-bottom:18px">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center">
+            <div>
+              <div class="mini-badge" style="background:#f1f5f9;color:#334155">الملف الكامل</div>
+              <h2 style="font-size:38px;margin:14px 0 8px">${doctor.name}</h2>
+              <div style="color:#0f766e;font-weight:700">${doctor.dept} • ${doctor.exp}</div>
+              <p style="color:var(--muted);line-height:1.9;margin-top:10px">${doctor.bio}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                ${doctor.tags.map(tag => `<span class="mini-badge">${tag}</span>`).join('')}
+              </div>
+            </div>
+            <div class="doctor-actions">
+              <button class="btn btn-primary" onclick="setAppointmentPrefill('${doctor.dept.replace(/'/g, "\\'")}', '${doctor.name.replace(/'/g, "\\'")}')">احجز مع الطبيب</button>
+              <button class="btn btn-outline" onclick="editDoctor(${doctor.id})">تعديل من الداش بورد</button>
+              <button class="btn btn-outline" onclick="clearDoctorDetails()">إغلاق</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderTestimonials(){
+      document.getElementById('testimonialsGrid').innerHTML = testimonials.map(item => `
+        <div class="glass-card testimonial">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start">
+            <div>
+              <h3>${item.name}</h3>
+              <div style="color:var(--muted);font-size:14px">${item.role}</div>
+            </div>
+            <div class="rate">⭐ ${item.rate}</div>
+          </div>
+          <p style="margin-top:14px">${item.text}</p>
+        </div>`).join('');
+    }
+
+    function renderFaq(){
+      document.getElementById('faqGrid').innerHTML = faqs.map((item, index) => `
+        <div class="glass-card faq-item ${index===0 ? 'open' : ''}" id="faq-${index}">
+          <button onclick="toggleFaq(${index})">
+            <span>${item.q}</span>
+            <span>${index===0 ? '−' : '+'}</span>
+          </button>
+          <div class="faq-answer">${item.a}</div>
+        </div>`).join('');
+    }
+
+    function toggleFaq(index){
+      document.querySelectorAll('.faq-item').forEach((item, i) => {
+        item.classList.toggle('open', i === index ? !item.classList.contains('open') : false);
+        const btn = item.querySelector('button span:last-child');
+        btn.textContent = item.classList.contains('open') ? '−' : '+';
+      });
+    }
+
+    function renderDashboardSidebar(){
+      document.getElementById('dashboardSidebar').innerHTML = dashboardTabs.map(tab => `
+        <button class="${dashboardTab === tab.key ? 'active' : ''}" onclick="openDashboardTab('${tab.key}')">${tab.label}</button>`).join('');
+    }
+
+    function renderDashboard(){
+      renderDashboardSidebar();
+      const q = (document.getElementById('dashboardSearch')?.value || '').trim();
+      const filteredAppointments = appointments.filter(a => !q || a.patient.includes(q) || a.doctor.includes(q) || a.dept.includes(q));
+      const content = document.getElementById('dashboardContent');
+
+      if(dashboardTab === 'overview'){
+        content.innerHTML = `
+          <div class="dash-stats">
+            ${dashboardCards().map(item => `
+              <div class="glass-card dash-box">
+                <h4>${item.title}</h4>
+                <b>${item.value}</b>
+                <span>${item.change}</span>
+              </div>`).join('')}
+          </div>
+          <div class="overview-grid">
+            <div class="glass-card p-24">
+              <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px">
+                <h3 style="margin:0;font-size:28px">أداء الأقسام</h3>
+                <div class="mini-badge" style="background:#f1f5f9;color:#334155">محدث الآن</div>
+              </div>
+              <div class="progress-list">
+                ${departments.slice(0,4).map((item,i) => `
+                  <div class="progress-row">
+                    <div class="head"><span>${item.title}</span><span>${78 + i*4}%</span></div>
+                    <div class="progress"><div style="width:${78 + i*4}%"></div></div>
+                  </div>`).join('')}
+              </div>
+            </div>
+            <div class="dark-panel p-24" style="border-radius:28px">
+              <h3 style="margin-top:0;font-size:28px">ملخص سريع</h3>
+              <div class="summary-list">
+                <div class="summary-item">${appointments.filter(a=>a.status==='قيد الانتظار').length} حجوزات بانتظار التأكيد</div>
+                <div class="summary-item">${appointments.filter(a=>a.status==='مؤكد').length} حجوزات مؤكدة</div>
+                <div class="summary-item">${doctors.length} أطباء مسجلين</div>
+                <div class="summary-item">${departments.length} أقسام مفعلة</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if(dashboardTab === 'appointments'){
+        content.innerHTML = `
+          <div class="glass-card p-24">
+            <div class="topbar" style="margin-bottom:14px">
+              <h3 style="margin:0;font-size:30px">جدول الحجوزات</h3>
+              <button class="btn btn-primary" onclick="showPage('appointments')">حجز جديد</button>
+            </div>
+            <div style="overflow:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المريض</th>
+                    <th>الطبيب</th>
+                    <th>القسم</th>
+                    <th>الوقت</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredAppointments.map(item => `
+                    <tr>
+                      <td>${item.patient}</td>
+                      <td>${item.doctor}</td>
+                      <td>${item.dept}</td>
+                      <td>${item.time}</td>
+                      <td>${statusTemplate(item.status)}</td>
+                      <td>
+                        <div class="action-row">
+                          <button class="btn btn-outline btn-sm" onclick="updateAppointmentStatus(${item.id}, 'مؤكد')">تأكيد</button>
+                          <button class="btn btn-outline btn-sm" onclick="updateAppointmentStatus(${item.id}, 'تم')">إنهاء</button>
+                          <button class="btn btn-outline btn-sm" onclick="removeAppointment(${item.id})">حذف</button>
+                        </div>
+                      </td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      if(dashboardTab === 'patients'){
+        content.innerHTML = `
+          <div class="dash-stats">
+            <div class="glass-card dash-box"><h4>المرضى النشطون</h4><b>${3200 + appointments.length * 4}</b><span>بيانات محدثة</span></div>
+            <div class="glass-card dash-box"><h4>ملفات جديدة</h4><b>${120 + appointments.length}</b><span>آخر تحديث اليوم</span></div>
+            <div class="glass-card dash-box"><h4>المراجعات</h4><b>${900 + appointments.length * 3}</b><span>نشاط مرتفع</span></div>
+            <div class="glass-card dash-box"><h4>معدل الرضا</h4><b>98%</b><span>نتيجة ممتازة</span></div>
+          </div>`;
+      }
+
+      if(dashboardTab === 'reports'){
+        const reports = [
+          'تقرير الإيرادات: ' + (appointments.length * 380).toLocaleString() + ' ر.س',
+          'تقرير أداء الأقسام: ' + departments.length + ' أقسام نشطة',
+          'تقرير حضور الأطباء: ' + doctors.length + ' أطباء في النظام',
+          'تقرير رضا المرضى: 98%'
+        ];
+        content.innerHTML = `
+          <div class="glass-card p-24">
+            <div class="topbar" style="margin-bottom:14px"><h3 style="margin:0;font-size:30px">التقارير والإحصائيات</h3><div>📄</div></div>
+            <div class="list-grid">
+              ${reports.map(item => `
+                <div class="list-item" style="display:flex;justify-content:space-between;gap:14px;align-items:center">
+                  <div>${item}</div>
+                  <button class="btn btn-outline btn-sm" onclick="showToast('${item.replace(/'/g, "\\'")}')">عرض</button>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if(dashboardTab === 'doctors'){
+        content.innerHTML = `
+          <div class="manage-grid">
+            <div class="glass-card editor">
+              <h3>إضافة / تعديل طبيب</h3>
+              <div class="editor-grid">
+                <input id="doctorFormName" placeholder="اسم الطبيب" />
+                <input id="doctorFormDept" placeholder="التخصص" />
+                <input id="doctorFormExp" placeholder="الخبرة" />
+                <input id="doctorFormSchedule" placeholder="مواعيد العمل" />
+                <input id="doctorFormRating" placeholder="التقييم" />
+                <textarea id="doctorFormBio" rows="5" placeholder="نبذة عن الطبيب"></textarea>
+                <div class="form-actions">
+                  <button class="btn btn-primary" onclick="saveDoctor()">إضافة طبيب</button>
+                  <button class="btn btn-outline" onclick="clearDoctorEditor()">تفريغ</button>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card p-24 list-box">
+              <div class="topbar" style="margin-bottom:14px"><h3 style="margin:0">إدارة الأطباء</h3><div class="mini-badge" style="background:#f1f5f9;color:#334155">${doctors.length} طبيب</div></div>
+              <div class="list-grid">
+                ${doctors.map(item => `
+                  <div class="list-item">
+                    <h4 style="margin:0 0 8px;font-size:22px">${item.name}</h4>
+                    <p>${item.dept} • ${item.exp}</p>
+                    <div class="action-row" style="margin-top:12px">
+                      <button class="btn btn-outline btn-sm" onclick="selectDoctor(${item.id});showPage('doctors')">عرض</button>
+                      <button class="btn btn-outline btn-sm" onclick="fillDoctorEditor(${item.id})">تعديل</button>
+                      <button class="btn btn-outline btn-sm" onclick="deleteDoctor(${item.id})">حذف</button>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if(dashboardTab === 'departments'){
+        content.innerHTML = `
+          <div class="manage-grid">
+            <div class="glass-card editor">
+              <h3>إضافة / تعديل قسم</h3>
+              <div class="editor-grid">
+                <input id="deptFormTitle" placeholder="اسم القسم" />
+                <textarea id="deptFormDesc" rows="6" placeholder="وصف القسم"></textarea>
+                <div class="form-actions">
+                  <button class="btn btn-primary" onclick="saveDepartment()">إضافة قسم</button>
+                  <button class="btn btn-outline" onclick="clearDepartmentEditor()">تفريغ</button>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card p-24 list-box">
+              <div class="topbar" style="margin-bottom:14px"><h3 style="margin:0">إدارة الأقسام</h3><div class="mini-badge" style="background:#f1f5f9;color:#334155">${departments.length} قسم</div></div>
+              <div class="list-grid">
+                ${departments.map(item => `
+                  <div class="list-item">
+                    <h4 style="margin:0 0 8px;font-size:22px">${item.title}</h4>
+                    <p>${item.desc}</p>
+                    <div class="action-row" style="margin-top:12px">
+                      <button class="btn btn-outline btn-sm" onclick="selectDepartment(${item.id});showPage('departments')">عرض</button>
+                      <button class="btn btn-outline btn-sm" onclick="fillDepartmentEditor(${item.id})">تعديل</button>
+                      <button class="btn btn-outline btn-sm" onclick="deleteDepartment(${item.id})">حذف</button>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if(dashboardTab === 'settings'){
+        const settings = ['إعدادات الهوية البصرية','إعدادات المستخدمين والصلاحيات','إعدادات الحجز والتنبيهات','إعدادات وسائل التواصل والموقع'];
+        content.innerHTML = `
+          <div class="glass-card p-24">
+            <h3 style="margin-top:0;font-size:30px">إعدادات المنصة</h3>
+            <div class="list-grid">
+              ${settings.map(item => `
+                <div class="list-item" style="display:flex;justify-content:space-between;gap:14px;align-items:center">
+                  <div>${item}</div>
+                  <button class="btn btn-outline btn-sm" onclick="showToast('تم فتح ${item.replace(/'/g, "\\'")}')">فتح</button>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+    }
+
+    function statusTemplate(status){
+      const cls = status === 'مؤكد' ? 'confirmed' : status === 'تم' ? 'done' : 'pending';
+      return `<span class="status ${cls}">${status}</span>`;
+    }
+
+    function updateAppointmentStatus(id, status){
+      appointments = appointments.map(item => item.id === id ? { ...item, status } : item);
+      renderAll();
+      dashboardTab = 'appointments';
+      renderDashboard();
+      showToast('تم تحديث حالة الحجز إلى ' + status);
+    }
+
+    function removeAppointment(id){
+      appointments = appointments.filter(item => item.id !== id);
+      renderAll();
+      dashboardTab = 'appointments';
+      renderDashboard();
+      showToast('تم حذف الحجز');
+    }
+
+    function saveDoctor(){
+      const name = document.getElementById('doctorFormName').value.trim();
+      const dept = document.getElementById('doctorFormDept').value.trim();
+      const exp = document.getElementById('doctorFormExp').value.trim();
+      const schedule = document.getElementById('doctorFormSchedule').value.trim();
+      const rating = document.getElementById('doctorFormRating').value.trim() || '4.8';
+      const bio = document.getElementById('doctorFormBio').value.trim() || 'طبيب ضمن الطاقم الطبي لمجمع ملاك الرحمه.';
+      if(!name || !dept || !exp || !schedule){ showToast('اكمل بيانات الطبيب أولًا'); return; }
+      doctors.unshift({ id:Date.now(), name, dept, exp, schedule, rating, bio, tags:[dept,'رعاية','متابعة'] });
+      clearDoctorEditor();
+      renderAll();
+      dashboardTab = 'doctors';
+      renderDashboard();
+      showToast('تم إضافة طبيب جديد');
+    }
+
+    function fillDoctorEditor(id){
+      const doctor = getDoctorById(id);
+      if(!doctor) return;
+      dashboardTab = 'doctors';
+      renderDashboard();
+      setTimeout(()=>{
+        document.getElementById('doctorFormName').value = doctor.name;
+        document.getElementById('doctorFormDept').value = doctor.dept;
+        document.getElementById('doctorFormExp').value = doctor.exp;
+        document.getElementById('doctorFormSchedule').value = doctor.schedule;
+        document.getElementById('doctorFormRating').value = doctor.rating;
+        document.getElementById('doctorFormBio').value = doctor.bio;
+      },0);
+      showToast('تم تحميل بيانات الطبيب للتعديل');
+    }
+
+    function clearDoctorEditor(){
+      ['doctorFormName','doctorFormDept','doctorFormExp','doctorFormSchedule','doctorFormRating','doctorFormBio'].forEach(id=>{
+        const el = document.getElementById(id); if(el) el.value='';
+      });
+    }
+
+    function deleteDoctor(id){
+      doctors = doctors.filter(item => item.id !== id);
+      if(selectedDoctorId === id) selectedDoctorId = null;
+      renderAll();
+      dashboardTab = 'doctors';
+      renderDashboard();
+      showToast('تم حذف الطبيب');
+    }
+
+    function editDoctor(id){
+      showPage('dashboard');
+      fillDoctorEditor(id);
+    }
+
+    function saveDepartment(){
+      const title = document.getElementById('deptFormTitle').value.trim();
+      const desc = document.getElementById('deptFormDesc').value.trim();
+      if(!title || !desc){ showToast('اكمل بيانات القسم أولًا'); return; }
+      departments.unshift({ id:Date.now(), title, desc });
+      clearDepartmentEditor();
+      renderAll();
+      dashboardTab = 'departments';
+      renderDashboard();
+      showToast('تم إضافة قسم جديد');
+    }
+
+    function fillDepartmentEditor(id){
+      const dept = getDepartmentById(id);
+      if(!dept) return;
+      dashboardTab = 'departments';
+      renderDashboard();
+      setTimeout(()=>{
+        document.getElementById('deptFormTitle').value = dept.title;
+        document.getElementById('deptFormDesc').value = dept.desc;
+      },0);
+      showToast('تم تحميل بيانات القسم للتعديل');
+    }
+
+    function clearDepartmentEditor(){
+      ['deptFormTitle','deptFormDesc'].forEach(id=>{ const el = document.getElementById(id); if(el) el.value=''; });
+    }
+
+    function deleteDepartment(id){
+      departments = departments.filter(item => item.id !== id);
+      if(selectedDepartmentId === id) selectedDepartmentId = null;
+      renderAll();
+      dashboardTab = 'departments';
+      renderDashboard();
+      showToast('تم حذف القسم');
+    }
+
+    function renderAll(){
+      renderHero();
+      renderStats();
+      renderFeatures();
+      renderDepartments();
+      renderDoctors();
+      renderTestimonials();
+      renderFaq();
+      if(currentPage === 'dashboard') renderDashboard();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
